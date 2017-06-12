@@ -72,3 +72,5 @@ A given stack frame has as context:
    copying is required.
 1. Function call overhead involves just initializing a few
    integers and pointers.
+1. Only dynamic per-frame storage is in the (single) program
+   stack.
