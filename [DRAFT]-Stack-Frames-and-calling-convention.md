@@ -34,8 +34,6 @@ A given stack frame has as context:
 1. `firstCode` -- pointer to first opcode, used to compute offsets
 1. `pc` -- program counter, next operation to execute
 1. `bottom` -- bottom of the stack for this frame
-1. `numLocals` -- the number of locals residing under `bottom` for
-   this stack frame
 
 # Interpreter operation
 
@@ -58,11 +56,12 @@ A given stack frame has as context:
 1. Arguments are immediately available as locals without
    copying.
 1. Access to locals must be computed (albeit fairly simply).
-   We can provide opcodes for direct access as optimizations,
-   though this would come at the cost of initializing on
-   invocation.
-1. Access to function arguments > `s_MinimumLocals` must be
-   checked.
+1. Functions with more (named) arguments than the minimum
+   guaranteed number of locals (or those wanting more
+   locals for whatever reason) may call `reserve` to get more.
+1. Basically, by convention (but not required), a function may
+   treat the bottom of its stack as a set of local variables;
+   its arguments are put there by default.
 
 # Notes on performance
 
